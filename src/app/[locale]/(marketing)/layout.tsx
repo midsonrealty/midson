@@ -24,46 +24,49 @@ export default async function Layout(props: {
     publicKey: Env.NEXT_PUBLIC_VAPI_PUBLIC_KEY,
     assistantIds: {
       en: Env.NEXT_PUBLIC_VAPI_ASSISTANT_ID_EN,
-      fr: Env.NEXT_PUBLIC_VAPI_ASSISTANT_ID_FR,
+      hi: Env.NEXT_PUBLIC_VAPI_ASSISTANT_ID_HI,
     },
   });
 
-  return (
-    <>
-      <BaseTemplate
-        hasFloatingAction={Boolean(voiceConfig)}
-        footerIntro={<FooterIntro />}
-        inlineNav={
-          <>
-            <NavLink href="/#approach">{t('approach_link')}</NavLink>
-            <NavLink href="/#services">{t('services_link')}</NavLink>
-            <NavLink href="/#markets">{t('markets_link')}</NavLink>
-            <NavLink href="/#group">{t('group_link')}</NavLink>
-          </>
-        }
-        action={<ButtonLink href="/#contact">{t('contact_link')}</ButtonLink>}
-        leftNav={
-          <>
-            <NavLink href="/">{t('home_link')}</NavLink>
-            <NavLink href="/#approach">{t('approach_link')}</NavLink>
-            <NavLink href="/#services">{t('services_link')}</NavLink>
-            <NavLink href="/#markets">{t('markets_link')}</NavLink>
-            <NavLink href="/#group">{t('group_link')}</NavLink>
-            <NavLink href="/#contact">{t('contact_link')}</NavLink>
-            <NavLink href="/about/">{t('about_link')}</NavLink>
-          </>
-        }
-        rightNav={
-          <li className="py-3">
-            <LocaleSwitcher />
-          </li>
-        }
-      >
-        {props.children}
-      </BaseTemplate>
-      {voiceConfig && (
-        <VoiceAssistant publicKey={voiceConfig.publicKey} assistantId={voiceConfig.assistantId} />
-      )}
-    </>
+  const page = (
+    <BaseTemplate
+      footerIntro={<FooterIntro />}
+      inlineNav={
+        <>
+          <NavLink href="/#approach">{t('approach_link')}</NavLink>
+          <NavLink href="/#services">{t('services_link')}</NavLink>
+          <NavLink href="/#markets">{t('markets_link')}</NavLink>
+          <NavLink href="/#group">{t('group_link')}</NavLink>
+        </>
+      }
+      action={<ButtonLink href="/#contact">{t('contact_link')}</ButtonLink>}
+      leftNav={
+        <>
+          <NavLink href="/">{t('home_link')}</NavLink>
+          <NavLink href="/#approach">{t('approach_link')}</NavLink>
+          <NavLink href="/#services">{t('services_link')}</NavLink>
+          <NavLink href="/#markets">{t('markets_link')}</NavLink>
+          <NavLink href="/#group">{t('group_link')}</NavLink>
+          <NavLink href="/#contact">{t('contact_link')}</NavLink>
+          <NavLink href="/about/">{t('about_link')}</NavLink>
+        </>
+      }
+      rightNav={
+        <li className="py-3">
+          <LocaleSwitcher />
+        </li>
+      }
+    >
+      {props.children}
+    </BaseTemplate>
+  );
+
+  // Without a voice configuration the call buttons inside the page render nothing.
+  return voiceConfig ? (
+    <VoiceAssistant publicKey={voiceConfig.publicKey} assistantId={voiceConfig.assistantId}>
+      {page}
+    </VoiceAssistant>
+  ) : (
+    page
   );
 }

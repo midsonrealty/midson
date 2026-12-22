@@ -108,14 +108,17 @@
   "DashboardLayout": {
     "meta_title": "Dashboard",
     "meta_description": "Read the leads from calls and enquiries.",
-    "leads_link": "Leads"
+    "nav_label": "Leads",
+    "enquiries_link": "Enquiries",
+    "calls_link": "Voice calls",
+    "sign_out_button": "Sign out"
   },
   "LocaleSwitcher": {
     "change_language": "Change language"
   },
   "LeadsPage": {
-    "page_title": "Leads",
-    "empty_state": "No leads yet. Voice assistant calls and website enquiries appear here.",
+    "page_title": "Enquiries.",
+    "empty_state": "No enquiries yet. Those sent from the website form appear here.",
     "unknown_name": "Name not given",
     "phone_label": "Phone",
     "email_label": "Email",
@@ -128,20 +131,47 @@
     "interest_sell": "Selling",
     "interest_invest": "Investing",
     "interest_other": "Other",
-    "latest_note": "Showing the latest 100 leads.",
+    "latest_note": "Showing the latest {limit}.",
     "language_label": "Language",
     "language_en": "English",
-    "language_fr": "French",
+    "language_hi": "Hindi",
     "ended_reason_label": "Call ended",
     "call_id_label": "Call ID",
     "interest_owner": "Property owner",
     "interest_developer": "Developer partnership",
     "interest_nri": "NRI",
     "name_label": "Name",
-    "alert_subject": "New lead: {name}"
+    "alert_subject": "New lead: {name}",
+    "eyebrow": "Website form",
+    "no_match": "No enquiries match.",
+    "search_label": "Search by name or email",
+    "export_link": "Export CSV",
+    "filter_label": "Filter by status",
+    "filter_all": "All",
+    "status_new": "New",
+    "status_contacted": "Contacted",
+    "status_closed": "Closed",
+    "status_label": "Status",
+    "stat_week": "New this week",
+    "stat_waiting": "Awaiting a reply",
+    "stat_prompt": "Replied within a day",
+    "stat_calls": "Leads from calls this week",
+    "received_label": "Received",
+    "received_note": "Received {date}",
+    "message_title": "Message",
+    "no_email": "No email given",
+    "no_phone": "No phone number given",
+    "reply_link": "Reply by email",
+    "mark_contacted_button": "Mark contacted",
+    "mark_new_button": "Mark as new",
+    "reopen_button": "Reopen",
+    "close_button": "Close lead",
+    "back_link": "Back to the list",
+    "call_length": "{minutes}m {seconds}s"
   },
   "VoiceAssistant": {
     "open_button": "Talk to us",
+    "open_prompt": "Prefer to talk it through?",
     "panel_label": "Voice assistant",
     "consent_note": "You'll be talking to an AI assistant. The call is recorded, and the details you share are saved so Midson Realty can contact you.",
     "start_button": "Start call",
@@ -158,5 +188,56 @@
   "Pager": {
     "slides_label": "Slides",
     "slide_label": "Slide {number}"
+  },
+  "CallsPage": {
+    "eyebrow": "Voice assistant",
+    "page_title": "Voice calls.",
+    "empty_state": "No calls yet. Calls to the voice assistant appear here.",
+    "latest_note": "Showing the latest {limit}.",
+    "unknown_caller": "Unknown caller",
+    "outcome_captured": "Details captured",
+    "outcome_missing": "No contact details",
+    "outcome_failed": "Could not start",
+    "stat_week": "Calls this week",
+    "stat_captured": "Details captured",
+    "stat_length": "Average length",
+    "stat_failed": "Could not start",
+    "details_title": "Captured details",
+    "transcript_title": "Transcript",
+    "no_transcript": "No transcript was saved for this call.",
+    "no_recording": "No recording was saved for this call.",
+    "speaker_assistant": "Assistant",
+    "speaker_caller": "Caller"
+  },
+  "RecordingPlayer": {
+    "play_button": "Play recording",
+    "pause_button": "Pause recording",
+    "position_label": "Position in the recording",
+    "load_error": "The recording could not be loaded"
+  },
+  "TestCall": {
+    "open_button": "Test the assistant",
+    "panel_title": "Test the assistant.",
+    "intro": "You'll talk to the live assistant. The call is recorded, listed here and emailed to staff like any other.",
+    "language_label": "Language",
+    "start_button": "Start test call",
+    "ended_message": "Call ended. It appears in the list once the assistant's report arrives; reload the page to see it."
+  },
+  "SignInPage": {
+    "eyebrow": "Staff only",
+    "page_title": "Sign in.",
+    "intro": "Enter the staff password to see enquiries and voice calls.",
+    "lock_note": "Five wrong attempts lock sign-in for 15 minutes. Ask an administrator if you need the password.",
+    "tagline": "A legacy of trust.\nA future in realty."
+  },
+  "SignInForm": {
+    "password_label": "Password",
+    "show_button": "Show password",
+    "remember_label": "Keep me signed in on this device",
+    "sign_in_button": "Sign in",
+    "signing_in_button": "Signing in…",
+    "wrong_error": "That password is not correct",
+    "locked_error": "Too many attempts. Sign-in is locked for 15 minutes",
+    "unavailable_error": "Sign-in is not set up yet"
   }
 }

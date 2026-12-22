@@ -40,7 +40,7 @@ jobs:
           NEXT_PUBLIC_APP_URL: http://localhost:3008
           NEXT_PUBLIC_VAPI_PUBLIC_KEY: 'test-public-key'
           NEXT_PUBLIC_VAPI_ASSISTANT_ID_EN: 'test-assistant-en'
-          NEXT_PUBLIC_VAPI_ASSISTANT_ID_FR: 'test-assistant-fr'
+          NEXT_PUBLIC_VAPI_ASSISTANT_ID_HI: 'test-assistant-hi'
 
       - if: matrix.node-version == '24.x' && success()
         name: Cache Next.js build output

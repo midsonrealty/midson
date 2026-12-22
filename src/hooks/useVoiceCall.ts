@@ -1,6 +1,7 @@
 import * as React from 'react';
 import type { CallEvent } from '@/voice/CallStatus';
 import { nextCallStatus } from '@/voice/CallStatus';
+import { leadOutputId } from '@/voice/VoiceConfig';
 
 export type VoiceClient = {
   on: (event: string, listener: (payload?: unknown) => void) => void;
@@ -29,7 +30,9 @@ const createVapiClient: CreateVoiceClient = async (publicKey) => {
         vapi.on(name, listener);
       }
     },
-    start: async (assistantId) => await vapi.start(assistantId),
+    // Set on each call because saving the assistant in the Vapi dashboard drops its structured outputs.
+    start: async (assistantId) =>
+      await vapi.start(assistantId, { artifactPlan: { structuredOutputIds: [leadOutputId] } }),
     stop: async () => {
       try {
         await vapi.stop();

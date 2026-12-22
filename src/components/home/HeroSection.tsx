@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { ArrowLink } from '@/components/ArrowLink';
+import { VoiceCallButton } from '@/components/VoiceCallButton';
 import { EnquiryForm } from './EnquiryForm';
 import { TitleLines } from './TitleLines';
 
@@ -12,7 +13,7 @@ export const HeroSection = () => {
     <section
       aria-labelledby="hero-title"
       data-motion="hero"
-      className="relative isolate -mt-17 flex min-h-svh flex-col justify-end gap-8 overflow-hidden bg-graphite px-6 pt-32 pb-8 text-ink md:min-h-[max(45rem,100svh)] md:px-12 md:pb-13 lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:pt-40 xl:px-24"
+      className="relative isolate -mt-17 flex min-h-svh flex-col justify-end gap-8 overflow-hidden bg-graphite px-6 pt-24 pb-8 text-ink md:min-h-[max(45rem,100svh)] md:px-12 md:pb-13 lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:pt-40 xl:px-24"
     >
       <div data-motion="hero-drift" className="absolute inset-0 -z-10">
         <Image
@@ -46,9 +47,10 @@ export const HeroSection = () => {
       <div
         id="contact"
         data-motion="hero-form"
-        className="scroll-mt-6 motion-safe:not-noscript:opacity-0 lg:w-104 lg:shrink-0 xl:w-120"
+        className="grid scroll-mt-6 gap-3 motion-safe:not-noscript:opacity-0 lg:w-104 lg:shrink-0 xl:w-120"
       >
         <EnquiryForm />
+        <VoiceCallButton variant="glass" />
       </div>
     </section>
   );

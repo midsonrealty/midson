@@ -20,11 +20,11 @@ test.describe('Visual testing', () => {
       await takeSnapshot(page, testInfo);
     });
 
-    test('should take screenshot of the French homepage', async ({ page }, testInfo) => {
-      await page.goto('/fr');
+    test('should take screenshot of the Hindi homepage', async ({ page }, testInfo) => {
+      await page.goto('/hi');
 
       await expect(
-        page.getByRole('heading', { name: "L'immobilier avec un regard financier" }),
+        page.getByRole('heading', { name: 'रियल एस्टेट, वित्तीय नज़रिए के साथ।' }),
       ).toBeVisible();
 
       await takeSnapshot(page, testInfo);

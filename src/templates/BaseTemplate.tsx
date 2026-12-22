@@ -11,7 +11,6 @@ export const BaseTemplate = (props: {
   inlineNav?: React.ReactNode;
   action?: React.ReactNode;
   footerIntro?: React.ReactNode;
-  hasFloatingAction?: boolean;
   children: React.ReactNode;
 }) => {
   const t = useTranslations('BaseTemplate');
@@ -47,9 +46,7 @@ export const BaseTemplate = (props: {
 
       <main className="flex flex-1 flex-col">{props.children}</main>
 
-      <footer
-        className={`border-t border-line px-6 pt-8 text-body-sm text-ink-muted md:px-12 xl:px-24 ${props.hasFloatingAction ? 'pb-20 sm:pb-8' : 'pb-8'}`}
-      >
+      <footer className="border-t border-line px-6 py-8 text-body-sm text-ink-muted md:px-12 xl:px-24">
         {props.footerIntro}
         <p>
           {t('footer_text', {

@@ -9,11 +9,10 @@ const safetyPhrases = {
     noAdvice: 'Never give property valuations, or legal, tax or mortgage advice.',
     greeting: 'AI assistant',
   },
-  fr: {
-    disclosure: 'Précisez que vous êtes un assistant IA.',
-    noAdvice:
-      'Ne donnez jamais d’évaluation de propriété, ni de conseils juridiques, fiscaux ou hypothécaires.',
-    greeting: 'assistant IA',
+  hi: {
+    disclosure: 'बताएँ कि आप एक AI असिस्टेंट हैं।',
+    noAdvice: 'कभी भी प्रॉपर्टी की कीमत का अनुमान, या कानूनी, टैक्स या होम लोन की सलाह न दें।',
+    greeting: 'AI असिस्टेंट',
   },
 };
 
@@ -33,7 +32,7 @@ describe('Assistant definition', () => {
     expect(output.schema.required).toStrictEqual([]);
   });
 
-  it.each(['en', 'fr'] as const)('builds the %s assistant within the agreed limits', (locale) => {
+  it.each(['en', 'hi'] as const)('builds the %s assistant within the agreed limits', (locale) => {
     const assistant = buildAssistant({ ...props, locale });
 
     expect(assistant.name.length).toBeLessThanOrEqual(40);
@@ -43,7 +42,7 @@ describe('Assistant definition', () => {
     expect(assistant.voice).not.toHaveProperty('language');
   });
 
-  it.each(['en', 'fr'] as const)(
+  it.each(['en', 'hi'] as const)(
     'points the %s assistant at the webhook and the extraction',
     (locale) => {
       const assistant = buildAssistant({ ...props, locale });
@@ -58,14 +57,14 @@ describe('Assistant definition', () => {
 
   it('gives the two languages different names, greetings and prompts', () => {
     const en = buildAssistant({ ...props, locale: 'en' });
-    const fr = buildAssistant({ ...props, locale: 'fr' });
+    const hi = buildAssistant({ ...props, locale: 'hi' });
 
-    expect(en.name).not.toBe(fr.name);
-    expect(en.firstMessage).not.toBe(fr.firstMessage);
-    expect(en.model.messages[0]?.content).not.toBe(fr.model.messages[0]?.content);
+    expect(en.name).not.toBe(hi.name);
+    expect(en.firstMessage).not.toBe(hi.firstMessage);
+    expect(en.model.messages[0]?.content).not.toBe(hi.model.messages[0]?.content);
   });
 
-  it.each(['en', 'fr'] as const)('keeps the fixed %s model, voice and transcriber', (locale) => {
+  it.each(['en', 'hi'] as const)('keeps the fixed %s model, voice and transcriber', (locale) => {
     const assistant = buildAssistant({ ...props, locale });
 
     expect(assistant.model).toMatchObject({ provider: 'openai', model: 'gpt-6-luna' });
@@ -73,7 +72,7 @@ describe('Assistant definition', () => {
     expect(assistant.transcriber).toMatchObject({ provider: 'deepgram', model: 'nova-3' });
   });
 
-  it.each(['en', 'fr'] as const)('keeps the fixed %s server retry and call settings', (locale) => {
+  it.each(['en', 'hi'] as const)('keeps the fixed %s server retry and call settings', (locale) => {
     const assistant = buildAssistant({ ...props, locale });
 
     expect(assistant.server).toMatchObject({
@@ -97,7 +96,7 @@ describe('Assistant definition', () => {
     ]);
   });
 
-  it.each(['en', 'fr'] as const)('puts the %s rules before the briefing', (locale) => {
+  it.each(['en', 'hi'] as const)('puts the %s rules before the briefing', (locale) => {
     const content = buildAssistant({ ...props, locale }).model.messages[0]?.content ?? '';
     const lines = content.split('\n').filter(Boolean);
 
@@ -106,7 +105,7 @@ describe('Assistant definition', () => {
     expect(content.indexOf(lines[0] ?? '')).toBeLessThan(content.indexOf(briefing[locale]));
   });
 
-  it.each(['en', 'fr'] as const)('keeps the %s safety rules and the AI greeting', (locale) => {
+  it.each(['en', 'hi'] as const)('keeps the %s safety rules and the AI greeting', (locale) => {
     const assistant = buildAssistant({ ...props, locale });
     const content = assistant.model.messages[0]?.content ?? '';
 

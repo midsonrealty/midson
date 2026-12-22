@@ -9,6 +9,7 @@ export const Env = createEnv({
     VAPI_WEBHOOK_CREDENTIAL_ID: z.string().min(1).optional(),
     RESEND_API_KEY: z.string().min(1).optional(),
     LEADS_NOTIFY_EMAIL: z.string().min(1).optional(),
+    STAFF_PASSWORD: z.string().min(12).optional(),
   },
   client: {
     NEXT_PUBLIC_APP_URL: z.string().optional(),
@@ -21,7 +22,7 @@ export const Env = createEnv({
     NEXT_PUBLIC_POSTHOG_HOST: z.string().optional(),
     NEXT_PUBLIC_VAPI_PUBLIC_KEY: z.string().min(1).optional(),
     NEXT_PUBLIC_VAPI_ASSISTANT_ID_EN: z.string().min(1).optional(),
-    NEXT_PUBLIC_VAPI_ASSISTANT_ID_FR: z.string().min(1).optional(),
+    NEXT_PUBLIC_VAPI_ASSISTANT_ID_HI: z.string().min(1).optional(),
   },
   shared: {
     NODE_ENV: z.enum(['test', 'development', 'production']).optional(),
@@ -34,6 +35,7 @@ export const Env = createEnv({
     VAPI_WEBHOOK_CREDENTIAL_ID: process.env.VAPI_WEBHOOK_CREDENTIAL_ID,
     RESEND_API_KEY: process.env.RESEND_API_KEY,
     LEADS_NOTIFY_EMAIL: process.env.LEADS_NOTIFY_EMAIL,
+    STAFF_PASSWORD: process.env.STAFF_PASSWORD,
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
     NEXT_PUBLIC_LOGGING_LEVEL: process.env.NEXT_PUBLIC_LOGGING_LEVEL,
     NEXT_PUBLIC_BETTER_STACK_SOURCE_TOKEN: process.env.NEXT_PUBLIC_BETTER_STACK_SOURCE_TOKEN,
@@ -42,7 +44,7 @@ export const Env = createEnv({
     NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
     NEXT_PUBLIC_VAPI_PUBLIC_KEY: process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY,
     NEXT_PUBLIC_VAPI_ASSISTANT_ID_EN: process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID_EN,
-    NEXT_PUBLIC_VAPI_ASSISTANT_ID_FR: process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID_FR,
+    NEXT_PUBLIC_VAPI_ASSISTANT_ID_HI: process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID_HI,
     NODE_ENV: process.env.NODE_ENV,
   },
 });

@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { ButtonLink } from '@/components/ButtonLink';
+import { VoiceCallButton } from '@/components/VoiceCallButton';
 import { SectionHeading } from './SectionHeading';
 
 // The enquiry form sits in the hero, so the page closes by sending visitors back to it.
@@ -37,10 +38,11 @@ export const ClosingSection = () => {
             {t('contact_audience')}
           </p>
         </div>
-        <div data-motion="rise">
+        <div data-motion="rise" className="flex flex-wrap gap-3">
           <ButtonLink href="#contact" variant="solid">
             {t('contact_cta')}
           </ButtonLink>
+          <VoiceCallButton variant="button" />
         </div>
       </div>
     </section>

@@ -8,7 +8,7 @@ const report = {
     startedAt: '2026-12-17T10:00:00.000Z',
     endedAt: '2026-12-17T10:03:10.000Z',
     call: { id: 'call_123', assistantId: 'asst_en' },
-    assistant: { name: 'Midson Realty en', metadata: { locale: 'fr' } },
+    assistant: { name: 'Midson Realty en', metadata: { locale: 'hi' } },
     artifact: {
       structuredOutputs: {
         so_1: { name: 'something_else', result: { name: 'Wrong' } },
@@ -27,10 +27,12 @@ describe('End-of-call report', () => {
       kind: 'lead',
       lead: {
         callId: 'call_123',
-        locale: 'fr',
+        locale: 'hi',
         endedReason: 'customer-ended-call',
         startedAt: '2026-12-17T10:00:00.000Z',
         endedAt: '2026-12-17T10:03:10.000Z',
+        transcript: null,
+        recordingUrl: null,
         name: 'Jane Roy',
         phone: '514 555 0199',
         email: null,
@@ -107,7 +109,7 @@ describe('End-of-call report', () => {
       message: {
         type: 'end-of-call-report',
         call: { id: 'call_123' },
-        assistant: { metadata: 'fr' },
+        assistant: { metadata: 'hi' },
         artifact: {
           structuredOutputs: [{ name: 'lead_details', result: { name: 'Jane Roy' } }],
         },

@@ -1,7 +1,7 @@
 import { briefing } from './Briefing';
 import { LEAD_OUTPUT_NAME, leadFields, leadInterests } from './LeadDetails';
 
-type Locale = 'en' | 'fr';
+type Locale = 'en' | 'hi';
 
 // The SDK types BackoffPlan.type as Record<string, unknown>, but the API takes the string 'exponential'.
 // oxlint-disable-next-line typescript/no-unsafe-type-assertion
@@ -59,15 +59,16 @@ const rules = {
     'Close by saying that someone from Midson Realty will be in touch, then end the call.',
     'Briefing:',
   ],
-  fr: [
-    'Vous êtes l’assistant vocal IA de Midson Realty, une firme de conseil en courtage immobilier. Précisez que vous êtes un assistant IA.',
-    'Commencez par une présentation d’environ 20 secondes, fondée sur le dossier de présentation ci-dessous.',
-    'Répondez aux questions uniquement à partir du dossier de présentation ci-dessous. Pour tout le reste, dites qu’un membre de l’équipe fera un suivi.',
-    'Ne donnez jamais d’évaluation de propriété, ni de conseils juridiques, fiscaux ou hypothécaires.',
-    'Demandez le nom du visiteur, son numéro de téléphone, son courriel, s’il souhaite acheter, vendre ou investir, le secteur, le budget et l’échéancier. Posez une seule question à la fois. Si le visiteur refuse de répondre, passez à la suite sans insister.',
-    'Relisez le numéro de téléphone et le courriel au visiteur pour les confirmer.',
-    'Terminez en disant que quelqu’un de Midson Realty communiquera avec lui, puis mettez fin à l’appel.',
-    'Dossier de présentation :',
+  hi: [
+    'आप Midson Realty के AI वॉइस असिस्टेंट हैं, जो एक रियल एस्टेट ब्रोकरेज सलाहकार फ़र्म है। बताएँ कि आप एक AI असिस्टेंट हैं।',
+    'आसान, बोलचाल की हिन्दी में बात करें। अगर कॉलर अंग्रेज़ी में बात करे, तो अंग्रेज़ी में जवाब दें।',
+    'नीचे दी गई जानकारी के आधार पर लगभग 20 सेकंड के परिचय से शुरुआत करें।',
+    'सवालों के जवाब केवल नीचे दी गई जानकारी से दें। बाकी किसी भी बात के लिए कहें कि टीम का कोई सदस्य संपर्क करेगा।',
+    'कभी भी प्रॉपर्टी की कीमत का अनुमान, या कानूनी, टैक्स या होम लोन की सलाह न दें।',
+    'कॉलर का नाम, फ़ोन नंबर, ईमेल, वे खरीदना, बेचना या निवेश करना चाहते हैं, इलाका, बजट और समय-सीमा पूछें। एक बार में एक ही सवाल पूछें। अगर कॉलर किसी सवाल का जवाब न देना चाहे, तो ज़ोर दिए बिना आगे बढ़ें।',
+    'पुष्टि के लिए फ़ोन नंबर और ईमेल कॉलर को पढ़कर सुनाएँ।',
+    'अंत में कहें कि Midson Realty से कोई संपर्क करेगा, फिर कॉल समाप्त करें।',
+    'जानकारी:',
   ],
 } satisfies Record<Locale, string[]>;
 
@@ -78,11 +79,11 @@ const messages = {
       'Hello, this is the Midson Realty AI assistant. I can tell you about our services and take your details so a team member can follow up. How can I help?',
     endCallMessage: 'Thank you for calling Midson Realty. Goodbye.',
   },
-  fr: {
-    name: 'Midson Realty fr',
+  hi: {
+    name: 'Midson Realty hi',
     firstMessage:
-      'Bonjour, je suis l’assistant IA de Midson Realty. Je peux vous parler de nos services et prendre vos coordonnées pour qu’un membre de l’équipe vous rappelle. Comment puis-je vous aider ?',
-    endCallMessage: 'Merci d’avoir appelé Midson Realty. Au revoir.',
+      'नमस्ते, मैं Midson Realty का AI असिस्टेंट हूँ। मैं आपको हमारी सेवाओं के बारे में बता सकता हूँ और आपकी जानकारी ले सकता हूँ, ताकि टीम का कोई सदस्य आपसे संपर्क करे। मैं आपकी क्या मदद कर सकता हूँ?',
+    endCallMessage: 'Midson Realty को कॉल करने के लिए धन्यवाद। नमस्ते।',
   },
 } satisfies Record<Locale, { name: string; firstMessage: string; endCallMessage: string }>;
 

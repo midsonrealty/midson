@@ -15,10 +15,10 @@ Open http://localhost:3000. The dev command applies pending migrations to a loca
 
 ```shell
 src/app/[locale]/(marketing)  # Public pages: home and about
-src/app/[locale]/dashboard    # Staff pages, locked until sign-in is added
+src/app/[locale]/dashboard    # Staff pages, behind the staff password
 src/components                # Shared components
 src/templates                 # Page shell with the header, menu and footer
-src/locales                   # English and French translations
+src/locales                   # English and Hindi translations
 src/models/Schema.ts          # Database tables (Drizzle ORM, SQLite)
 src/voice                     # Voice assistant: briefing, Vapi payloads, lead parsing, webhook checks
 scripts/sync-vapi.ts          # Pushes the assistants to your Vapi account
@@ -62,12 +62,22 @@ Photos live in `public/assets/images` as WebP. After adding or changing one, run
 
 1. Run `npx wrangler login` once.
 2. Run `bun run deploy`. The first deploy creates the D1 database and writes its ID into `wrangler.jsonc`, commit that change.
-3. Run `bun run db:migrate:remote` whenever there are new migrations.
+3. Run `bun run db:migrate:remote` whenever there are new migrations, before deploying the code that needs them.
 4. Set `NEXT_PUBLIC_APP_URL` for the Worker. With Workers Builds it is also needed as a build variable.
 
 ## Reading leads
 
-There is no sign-in yet, so `/dashboard/leads` answers 404 to everyone. Once an auth provider is chosen, add its check to `isCurrentUserStaff` in `src/libs/Staff.ts`. Until then, read the leads in the Cloudflare D1 console or with:
+Staff read the enquiries and voice calls at `/dashboard`, behind one shared password of at least 12 characters. Nobody can sign in until it is set on the Worker:
+
+```shell
+npx wrangler secret put STAFF_PASSWORD
+```
+
+For local development, set `STAFF_PASSWORD` in `.env.development.local`. Changing the password signs everyone out. Five wrong attempts from one address lock its sign-in for 15 minutes.
+
+Test calls placed from the dashboard are ordinary calls: they are listed, and emailed to staff. Recordings stay with Vapi, only their address is saved.
+
+The leads can also be read in the Cloudflare D1 console or with:
 
 ```shell
 npx wrangler d1 execute DB --remote --command "SELECT * FROM lead ORDER BY id DESC LIMIT 20"
@@ -86,7 +96,7 @@ Create the key in Resend with sending access only, limited to `midsonrealty.com`
 
 ## Voice assistant
 
-Visitors can start a voice call from the marketing pages. A Vapi assistant, in English or French depending on the page language, introduces Midson Realty, answers from the briefing and collects the visitor's details. When the call ends, Vapi posts a report to `/api/vapi/webhook`, and the details are saved as a lead in D1.
+Visitors can start a voice call from the marketing pages. A Vapi assistant, in English or Hindi depending on the page language, introduces Midson Realty, answers from the briefing and collects the visitor's details. When the call ends, Vapi posts a report to `/api/vapi/webhook`, and the details are saved as a lead in D1.
 
 Environment variables:
 
@@ -97,7 +107,7 @@ Environment variables:
 | `VAPI_WEBHOOK_SECRET`              | yes    | `wrangler secret put`, checked in the `x-vapi-secret` header   |
 | `NEXT_PUBLIC_VAPI_PUBLIC_KEY`      | no     | `.env.production`, read when the site is built                 |
 | `NEXT_PUBLIC_VAPI_ASSISTANT_ID_EN` | no     | `.env.production`, printed by the sync                         |
-| `NEXT_PUBLIC_VAPI_ASSISTANT_ID_FR` | no     | `.env.production`, printed by the sync                         |
+| `NEXT_PUBLIC_VAPI_ASSISTANT_ID_HI` | no     | `.env.production`, printed by the sync                         |
 
 Never put `VAPI_PRIVATE_KEY` in `.env`, `.env.local` or `.env.production`: OpenNext compiles those files into the deployed Worker, and the private key controls the whole Vapi account.
 
@@ -126,7 +136,7 @@ Owner setup, in this order:
    ```shell
    NEXT_PUBLIC_VAPI_PUBLIC_KEY=your_vapi_public_key
    NEXT_PUBLIC_VAPI_ASSISTANT_ID_EN=printed_english_assistant_id
-   NEXT_PUBLIC_VAPI_ASSISTANT_ID_FR=printed_french_assistant_id
+   NEXT_PUBLIC_VAPI_ASSISTANT_ID_HI=printed_hindi_assistant_id
    ```
 
    They are read when the site is built, so the call button appears only after the next `bun run deploy`.

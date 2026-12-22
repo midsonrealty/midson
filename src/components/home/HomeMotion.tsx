@@ -14,8 +14,8 @@ const splitTitle = (title: Element, vars: gsap.TweenVars) =>
   SplitText.create(title, {
     type: 'lines',
     mask: 'lines',
-    // Room for descenders, which the tight display line height would clip.
-    linesClass: 'pb-[0.2em] -mb-[0.2em]',
+    // Room for descenders and for the marks above Hindi letters, which the tight display line height would clip.
+    linesClass: 'pt-[0.15em] -mt-[0.15em] pb-[0.2em] -mb-[0.2em]',
     autoSplit: true,
     onSplit: (split) =>
       gsap.from(split.lines, { yPercent: 110, duration: 1.1, stagger: 0.12, ...vars }),

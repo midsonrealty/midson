@@ -6,6 +6,12 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["next", "dev", "-p", "3100"],
       "port": 3100
+    },
+    {
+      "name": "midson-web-bun",
+      "runtimeExecutable": "/opt/homebrew/bin/bun",
+      "runtimeArgs": ["--bun", "next", "dev", "-p", "3100"],
+      "port": 3100
     }
   ]
 }

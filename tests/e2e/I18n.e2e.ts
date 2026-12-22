@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('I18n', () => {
   test.describe('Language Switching', () => {
-    test('should switch language from English to French using dropdown and verify text on the homepage', async ({
+    test('should switch language from English to Hindi using dropdown and verify text on the homepage', async ({
       page,
     }) => {
       await page.goto('/');
@@ -12,18 +12,18 @@ test.describe('I18n', () => {
       ).toBeVisible();
 
       await page.getByRole('button', { name: 'Open menu' }).click();
-      await page.getByLabel('Change language').selectOption('fr');
+      await page.getByLabel('Change language').selectOption('hi');
 
       await expect(
-        page.getByRole('heading', { name: "L'immobilier avec un regard financier" }),
+        page.getByRole('heading', { name: 'रियल एस्टेट, वित्तीय नज़रिए के साथ।' }),
       ).toBeVisible();
     });
 
-    test('should show the homepage in French using URL', async ({ page }) => {
-      await page.goto('/fr');
+    test('should show the homepage in Hindi using URL', async ({ page }) => {
+      await page.goto('/hi');
 
       await expect(
-        page.getByRole('heading', { name: "L'immobilier avec un regard financier" }),
+        page.getByRole('heading', { name: 'रियल एस्टेट, वित्तीय नज़रिए के साथ।' }),
       ).toBeVisible();
     });
   });

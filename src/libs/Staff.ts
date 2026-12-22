@@ -1,14 +1,28 @@
-import { connection } from 'next/server';
+import { getLocale } from 'next-intl/server';
+import { cookies } from 'next/headers';
+import { isStaffSessionValid } from '@/utils/StaffSession';
+import { Env } from './Env';
+import { redirect } from './I18nNavigation';
+
+export const staffCookie = 'staff_session';
 
 /**
- * Checks whether the visitor is staff, who may read the leads.
- * There is no sign-in yet, so nobody is staff and the leads stay private.
- * TODO: Check the signed-in user here once an auth provider is chosen.
- * @returns Always false for now.
+ * Checks whether the visitor signed in with the staff password, so may read the leads.
+ * @returns False for everyone while no password is set.
  */
-export const isCurrentUserStaff = async (): Promise<boolean> => {
-  // Decide per request, so the answer is never prerendered.
-  await connection();
+export const isCurrentUserStaff = async () => {
+  // Reading the cookie also keeps the answer from being prerendered.
+  const store = await cookies();
 
-  return false;
+  return isStaffSessionValid(store.get(staffCookie)?.value, Env.STAFF_PASSWORD);
+};
+
+/**
+ * Sends anyone who is not staff to the sign-in page.
+ * Call it in every staff page: a layout is not rendered again when moving between its pages.
+ */
+export const requireStaff = async () => {
+  if (!(await isCurrentUserStaff())) {
+    redirect({ href: '/dashboard/sign-in', locale: await getLocale() });
+  }
 };

@@ -1,6 +1,7 @@
 import * as z from 'zod';
 import type { leadSchema } from '@/models/Schema';
 import { AppConfig } from '@/utils/AppConfig';
+import { readRecordingUrl, readTranscript } from './CallRecord';
 import { cleanText, LEAD_OUTPUT_NAME, parseLeadDetails } from './LeadDetails';
 
 type NewLead = typeof leadSchema.$inferInsert;
@@ -66,6 +67,8 @@ export const readReport = (body: unknown): ReportResult => {
       endedReason: cleanText(message.endedReason),
       startedAt: cleanText(message.startedAt),
       endedAt: cleanText(message.endedAt),
+      transcript: readTranscript(message.artifact),
+      recordingUrl: readRecordingUrl(message.artifact),
       ...parseLeadDetails(output?.data?.result),
     },
   };

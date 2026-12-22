@@ -2,7 +2,7 @@ import { VapiClient } from '@vapi-ai/server-sdk';
 import { Env } from '@/libs/Env';
 import { buildAssistant, buildLeadOutput } from '@/voice/AssistantDefinition';
 
-const locales = ['en', 'fr'] as const;
+const locales = ['en', 'hi'] as const;
 
 const missing = [
   ['VAPI_PRIVATE_KEY', Env.VAPI_PRIVATE_KEY],

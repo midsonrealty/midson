@@ -1,8 +1,5 @@
 import type { Metadata } from 'next';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { LocaleSwitcher } from '@/components/LocaleSwitcher';
-import { NavLink } from '@/components/NavLink';
-import { BaseTemplate } from '@/templates/BaseTemplate';
+import { getTranslations } from 'next-intl/server';
 
 type DashboardLayoutProps = {
   children: React.ReactNode;
@@ -19,27 +16,10 @@ export async function generateMetadata(props: DashboardLayoutProps): Promise<Met
   return {
     title: t('meta_title'),
     description: t('meta_description'),
+    robots: { index: false, follow: false },
   };
 }
 
-export default async function DashboardLayout(props: DashboardLayoutProps) {
-  const { locale } = await props.params;
-  setRequestLocale(locale);
-  const t = await getTranslations({
-    locale,
-    namespace: 'DashboardLayout',
-  });
-
-  return (
-    <BaseTemplate
-      leftNav={<NavLink href="/dashboard/leads/">{t('leads_link')}</NavLink>}
-      rightNav={
-        <li className="py-3">
-          <LocaleSwitcher />
-        </li>
-      }
-    >
-      <div className="px-6 py-12 md:px-12 xl:px-24">{props.children}</div>
-    </BaseTemplate>
-  );
+export default function DashboardLayout(props: DashboardLayoutProps): React.ReactNode {
+  return props.children;
 }

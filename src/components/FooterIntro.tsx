@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/libs/I18nNavigation';
 import { ArrowIcon } from './ArrowIcon';
 import { Logo } from './Logo';
+import { VoiceCallButton } from './VoiceCallButton';
 
 export const FooterIntro = () => {
   const t = useTranslations('FooterIntro');
@@ -12,13 +13,16 @@ export const FooterIntro = () => {
       <p className="font-display text-display-sm whitespace-pre-line text-ink-muted">
         {t('tagline')}
       </p>
-      <Link
-        href="/#contact"
-        className="flex items-center gap-3 border-b border-line-strong py-3 text-label transition-colors duration-300 ease-settle hover:text-ink-muted"
-      >
-        {t('contact_link')}
-        <ArrowIcon direction="up-right" className="size-5 text-accent" />
-      </Link>
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
+        <Link
+          href="/#contact"
+          className="flex items-center gap-3 border-b border-line-strong py-3 text-label transition-colors duration-300 ease-settle hover:text-ink-muted"
+        >
+          {t('contact_link')}
+          <ArrowIcon direction="up-right" className="size-5 text-accent" />
+        </Link>
+        <VoiceCallButton variant="link" />
+      </div>
     </div>
   );
 };

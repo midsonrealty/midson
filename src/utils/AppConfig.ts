@@ -7,7 +7,7 @@ const localePrefix: LocalePrefixMode = 'as-needed';
 export const AppConfig = {
   name: 'Midson Realty',
   i18n: {
-    locales: ['en', 'fr'],
+    locales: ['en', 'hi'],
     defaultLocale: 'en',
     localePrefix,
   },

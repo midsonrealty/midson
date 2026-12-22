@@ -4,7 +4,7 @@ test.describe('Voice assistant', () => {
   test('shows the consent note before a call and hides it on cancel', async ({ page }) => {
     await page.goto('/');
 
-    await page.getByRole('button', { name: 'Talk to us' }).click();
+    await page.getByRole('button', { name: 'Talk to us' }).first().click();
 
     await expect(page.getByText(/talking to an AI assistant/u)).toBeVisible();
 
@@ -19,30 +19,10 @@ test.describe('Voice assistant', () => {
     await expect(page.getByText(/talking to an AI assistant/u)).toBeHidden();
   });
 
-  test('shows the button in French on the French page', async ({ page }) => {
-    await page.goto('/fr');
+  test('shows the button in Hindi on the Hindi page', async ({ page }) => {
+    await page.goto('/hi');
 
-    await expect(page.getByRole('button', { name: 'Parlez-nous' })).toBeVisible();
-  });
-
-  test('keeps the footer text clear of the button on a phone', async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto('/fr');
-
-    await page.evaluate(() => {
-      window.scrollTo(0, document.documentElement.scrollHeight);
-    });
-
-    const button = await page.getByRole('button', { name: 'Parlez-nous' }).boundingBox();
-    const footerTextBottom = await page.getByRole('contentinfo').evaluate((footer) => {
-      const range = document.createRange();
-      range.selectNodeContents(footer);
-
-      return range.getBoundingClientRect().bottom;
-    });
-
-    expect(button).not.toBeNull();
-    expect(footerTextBottom).toBeLessThanOrEqual(button?.y ?? 0);
+    await expect(page.getByRole('button', { name: 'हमसे बात करें' }).first()).toBeVisible();
   });
 
   test('shows no button on the dashboard', async ({ page }) => {

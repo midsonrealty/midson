@@ -85,7 +85,7 @@ export const EnquiryForm = () => {
         });
       }}
     >
-      <h2 id="enquiry-title" className="font-display text-display-sm">
+      <h2 id="enquiry-title" className="font-display text-body-lg lg:text-display-sm">
         {t('form_title')}
       </h2>
       <input type="hidden" name="locale" value={locale} />

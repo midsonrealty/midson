@@ -5,6 +5,7 @@ import { page, userEvent } from 'vitest/browser';
 import type { VoiceClient } from '@/hooks/useVoiceCall';
 import messages from '@/locales/en.json';
 import { VoiceAssistant } from './VoiceAssistant';
+import { VoiceCallButton } from './VoiceCallButton';
 
 const createFake = () => {
   const listeners = new Map<string, (payload?: unknown) => void>();
@@ -48,7 +49,9 @@ const setup = async () => {
           fake.createCalls += 1;
           return await Promise.resolve(fake.client);
         }}
-      />
+      >
+        <VoiceCallButton variant="button" />
+      </VoiceAssistant>
     </NextIntlClientProvider>,
   );
 
@@ -61,7 +64,7 @@ const startCall = async () => {
 };
 
 describe('Voice assistant', () => {
-  it('shows only the button at first', async () => {
+  it('shows no panel at first', async () => {
     await setup();
 
     await expect.element(page.getByRole('button', { name: 'Talk to us' })).toBeVisible();
