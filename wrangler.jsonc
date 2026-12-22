@@ -22,9 +22,9 @@
   ],
   "d1_databases": [
     {
-      // No "database_id" yet: Wrangler creates the database on the first deploy and writes the ID back here
       "binding": "DB",
       "database_name": "midson-realty",
+      "database_id": "c009b453-9680-4d1e-845f-db6eade196ae",
       "migrations_dir": "migrations",
     },
   ],
