@@ -18,9 +18,9 @@ export const ServicesSection = () => {
       description: t('investment_description'),
     },
     {
-      image: '/assets/images/service-brokerage.webp',
-      title: t('brokerage_title'),
-      description: t('brokerage_description'),
+      image: '/assets/images/service-distribution.webp',
+      title: t('distribution_title'),
+      description: t('distribution_description'),
     },
   ];
 

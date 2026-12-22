@@ -1,6 +1,6 @@
 # Midson Realty
 
-Website for Midson Realty, a real estate brokerage advisory firm. Built mobile-first with Next.js (App Router), TypeScript and Tailwind CSS. It runs on Cloudflare Workers through the OpenNext adapter, with Cloudflare D1 as the database.
+Website for Midson Realty, a real estate distribution house. Built mobile-first with Next.js (App Router), TypeScript and Tailwind CSS. It runs on Cloudflare Workers through the OpenNext adapter, with Cloudflare D1 as the database.
 
 ## Getting started
 
