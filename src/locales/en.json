@@ -2,8 +2,6 @@
   "RootLayout": {
     "home_link": "Home",
     "about_link": "About",
-    "sign_in_link": "Sign in",
-    "sign_up_link": "Sign up",
     "approach_link": "Our approach",
     "services_link": "What we do",
     "markets_link": "Markets",
@@ -102,24 +100,10 @@
     "page_title": "About\nMidson Realty.",
     "about_paragraph": "Midson Realty is a real estate brokerage advisory firm. More about our team and services is coming soon."
   },
-  "SignIn": {
-    "meta_title": "Sign in",
-    "meta_description": "Seamlessly sign in to your account with our user-friendly login process."
-  },
-  "SignUp": {
-    "meta_title": "Sign up",
-    "meta_description": "Effortlessly create an account through our intuitive sign-up process."
-  },
-  "Dashboard": {
-    "hello_message": "Hello {email}!"
-  },
   "DashboardLayout": {
     "meta_title": "Dashboard",
-    "meta_description": "Manage your account from the dashboard.",
-    "dashboard_link": "Dashboard",
-    "user_profile_link": "Manage your account",
-    "leads_link": "Leads",
-    "sign_out": "Sign out"
+    "meta_description": "Read the leads from calls and enquiries.",
+    "leads_link": "Leads"
   },
   "LocaleSwitcher": {
     "change_language": "Change language"

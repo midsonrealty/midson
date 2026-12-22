@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Leads', () => {
-  test('redirects a signed-out visitor from the leads page to sign in', async ({ page }) => {
-    await page.goto('/dashboard/leads');
+  test('hides the leads page from visitors', async ({ page }) => {
+    const response = await page.goto('/dashboard/leads');
 
-    await expect(page).toHaveURL(/sign-in/u);
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole('heading', { name: 'Leads' })).toHaveCount(0);
   });
 });

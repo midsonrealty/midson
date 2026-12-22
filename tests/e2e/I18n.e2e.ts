@@ -19,16 +19,12 @@ test.describe('I18n', () => {
       ).toBeVisible();
     });
 
-    test('should switch language from English to French using URL and verify text on the sign-in page', async ({
-      page,
-    }) => {
-      await page.goto('/sign-in');
+    test('should show the homepage in French using URL', async ({ page }) => {
+      await page.goto('/fr');
 
-      await expect(page.getByText('Email address')).toBeVisible();
-
-      await page.goto('/fr/sign-in');
-
-      await expect(page.getByText('Adresse e-mail')).toBeVisible();
+      await expect(
+        page.getByRole('heading', { name: "L'immobilier avec un regard financier" }),
+      ).toBeVisible();
     });
   });
 });

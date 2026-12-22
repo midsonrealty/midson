@@ -45,8 +45,8 @@ test.describe('Voice assistant', () => {
     expect(footerTextBottom).toBeLessThanOrEqual(button?.y ?? 0);
   });
 
-  test('shows no button on the sign-in page', async ({ page }) => {
-    await page.goto('/sign-in');
+  test('shows no button on the dashboard', async ({ page }) => {
+    await page.goto('/dashboard/leads');
 
     await expect(page.getByRole('button', { name: 'Talk to us' })).toHaveCount(0);
   });

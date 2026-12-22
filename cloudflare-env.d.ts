@@ -4,12 +4,10 @@
 interface __BaseEnv_CloudflareEnv {
 	DB: D1Database;
 	ASSETS: Fetcher;
-	NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: string;
 	NEXT_PUBLIC_POSTHOG_KEY: string;
 	NEXT_PUBLIC_POSTHOG_HOST: string;
 	NEXT_TELEMETRY_DISABLED: string;
 	NEXT_PUBLIC_LOGGING_LEVEL: string;
-	CLERK_SECRET_KEY: string;
 	WORKER_SELF_REFERENCE: Fetcher /* midson-realty */;
 }
 declare namespace Cloudflare {
@@ -20,7 +18,7 @@ type StringifyValues<EnvType extends Record<string, unknown>> = {
 	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY" | "NEXT_PUBLIC_POSTHOG_KEY" | "NEXT_PUBLIC_POSTHOG_HOST" | "NEXT_TELEMETRY_DISABLED" | "NEXT_PUBLIC_LOGGING_LEVEL" | "CLERK_SECRET_KEY">> {}
+	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "NEXT_PUBLIC_POSTHOG_KEY" | "NEXT_PUBLIC_POSTHOG_HOST" | "NEXT_TELEMETRY_DISABLED" | "NEXT_PUBLIC_LOGGING_LEVEL">> {}
 }
 declare module "*.txt" {
 	const value: string;

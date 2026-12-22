@@ -11,17 +11,11 @@ bun run dev
 
 Open http://localhost:3000. The dev command applies pending migrations to a local D1 database stored in `.wrangler/`, so no Cloudflare account is needed for development.
 
-Create a `.env.local` file with your Clerk secret key before using sign in, sign up or the dashboard:
-
-```shell
-CLERK_SECRET_KEY=your_clerk_secret_key
-```
-
 ## Project structure
 
 ```shell
 src/app/[locale]/(marketing)  # Public pages: home and about
-src/app/[locale]/(auth)       # Sign in, sign up and the dashboard
+src/app/[locale]/dashboard    # Staff pages, locked until sign-in is added
 src/components                # Shared components
 src/templates                 # Page shell with the header, menu and footer
 src/locales                   # English and French translations
@@ -65,11 +59,19 @@ Read the database with `getDb()` from `src/libs/DB.ts`. Call it from dynamic rou
 1. Run `npx wrangler login` once.
 2. Run `bun run deploy`. The first deploy creates the D1 database and writes its ID into `wrangler.jsonc`, commit that change.
 3. Run `bun run db:migrate:remote` whenever there are new migrations.
-4. Set `CLERK_SECRET_KEY`, `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `NEXT_PUBLIC_APP_URL` for the Worker. With Workers Builds they are also needed as build variables.
+4. Set `NEXT_PUBLIC_APP_URL` for the Worker. With Workers Builds it is also needed as a build variable.
+
+## Reading leads
+
+There is no sign-in yet, so `/dashboard/leads` answers 404 to everyone. Once an auth provider is chosen, add its check to `isCurrentUserStaff` in `src/libs/Staff.ts`. Until then, read the leads in the Cloudflare D1 console or with:
+
+```shell
+npx wrangler d1 execute DB --remote --command "SELECT * FROM lead ORDER BY id DESC LIMIT 20"
+```
 
 ## Voice assistant
 
-Visitors can start a voice call from the marketing pages. A Vapi assistant, in English or French depending on the page language, introduces Midson Realty, answers from the briefing and collects the visitor's details. When the call ends, Vapi posts a report to `/api/vapi/webhook`, the details are saved as a lead in D1 and staff read them in the dashboard under leads.
+Visitors can start a voice call from the marketing pages. A Vapi assistant, in English or French depending on the page language, introduces Midson Realty, answers from the briefing and collects the visitor's details. When the call ends, Vapi posts a report to `/api/vapi/webhook`, and the details are saved as a lead in D1.
 
 Environment variables:
 
@@ -78,7 +80,6 @@ Environment variables:
 | `VAPI_PRIVATE_KEY`                 | yes    | `.env.vapi.local` only, read by `bun run vapi:sync`            |
 | `VAPI_WEBHOOK_CREDENTIAL_ID`       | no     | `.env.vapi.local`, read by `bun run vapi:sync`                 |
 | `VAPI_WEBHOOK_SECRET`              | yes    | `wrangler secret put`, checked in the `x-vapi-secret` header   |
-| `LEADS_STAFF_EMAILS`               | yes    | `wrangler secret put`, comma separated staff emails            |
 | `NEXT_PUBLIC_VAPI_PUBLIC_KEY`      | no     | `.env.production`, read when the site is built                 |
 | `NEXT_PUBLIC_VAPI_ASSISTANT_ID_EN` | no     | `.env.production`, printed by the sync                         |
 | `NEXT_PUBLIC_VAPI_ASSISTANT_ID_FR` | no     | `.env.production`, printed by the sync                         |
@@ -115,19 +116,18 @@ Owner setup, in this order:
 
    They are read when the site is built, so the call button appears only after the next `bun run deploy`.
 
-6. Set the two runtime secrets on the Worker, and only these two:
+6. Set the webhook secret on the Worker:
 
    ```shell
    npx wrangler secret put VAPI_WEBHOOK_SECRET
-   npx wrangler secret put LEADS_STAFF_EMAILS
    ```
 
-   `VAPI_WEBHOOK_SECRET` is the secret from step 2. `LEADS_STAFF_EMAILS` is a comma separated list of staff emails; each must be the verified primary email of an account that has signed up on the site.
+   `VAPI_WEBHOOK_SECRET` is the secret from step 2.
 
 7. Create the leads table in the production database before the first call: `bun run db:migrate:remote`.
 8. In the Vapi dashboard, restrict the public key to the site's domain and to the two assistants, and turn off assistants defined at call time. If your Vapi plan offers a spend limit or usage alerts, set one.
 9. Replace the placeholder text in `src/voice/Briefing.ts` with real content (services, areas served, team, how the firm works), then run the sync from step 4 again.
-10. Place a test call on the live site and check that the lead appears under Dashboard, then Leads. If it does not, open the call's webhook log in Vapi: a 401 means the secret or the prefix setting is wrong.
+10. Place a test call on the live site and check that the lead is saved, see Reading leads above. If it does not, open the call's webhook log in Vapi: a 401 means the secret or the prefix setting is wrong.
 
 ## Credits
 

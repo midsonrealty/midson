@@ -44,13 +44,9 @@ export default async function Layout(props: {
           </>
         }
         rightNav={
-          <>
-            <NavLink href="/sign-in/">{t('sign_in_link')}</NavLink>
-            <NavLink href="/sign-up/">{t('sign_up_link')}</NavLink>
-            <li className="py-3">
-              <LocaleSwitcher />
-            </li>
-          </>
+          <li className="py-3">
+            <LocaleSwitcher />
+          </li>
         }
       >
         {props.children}
