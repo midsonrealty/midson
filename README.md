@@ -54,6 +54,10 @@ Tables live in `src/models/Schema.ts` and use `sqliteTable` from `drizzle-orm/sq
 
 Read the database with `getDb()` from `src/libs/DB.ts`. Call it from dynamic routes only, the D1 binding is not available while pages are prerendered.
 
+## Photos
+
+Photos live in `public/assets/images` as WebP. After adding or changing one, run `bun run images:resize` and commit the copies it creates in `resized`. Pages load those copies, the smallest one that is sharp enough for the screen.
+
 ## Deploying to Cloudflare
 
 1. Run `npx wrangler login` once.

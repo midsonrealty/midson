@@ -15,6 +15,13 @@ const baseConfig: NextConfig = {
   // Keep Arcjet out of the Next.js bundle so the Cloudflare adapter resolves its `workerd` build,
   // the Node.js build compiles WebAssembly at runtime, which Workers disallow
   serverExternalPackages: ['@arcjet/next'],
+  images: {
+    loader: 'custom',
+    loaderFile: './src/libs/ImageLoader.ts',
+    // Together these must match `photoWidths` in the loader
+    imageSizes: [320, 480],
+    deviceSizes: [640, 960, 1280, 1920],
+  },
   experimental: {
     // Clean up unused compilation work from memory and disk caches.
     turbopackGc: true,
