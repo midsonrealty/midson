@@ -1,9 +1,7 @@
-import { detectBot } from '@arcjet/next';
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 import createMiddleware from 'next-intl/middleware';
 import type { NextFetchEvent, NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
-import arcjet from '@/libs/Arcjet';
 import { routing } from './libs/I18nRouting';
 
 const handleI18nRouting = createMiddleware(routing);
@@ -17,24 +15,38 @@ const isAuthPage = createRouteMatcher([
   '/:locale/sign-up(.*)',
 ]);
 
-// Improve security with Arcjet
-const aj = arcjet.withRule(
-  detectBot({
-    mode: 'LIVE',
-    // Block all bots except the following
-    allow: [
-      // See https://docs.arcjet.com/bot-protection/identifying-bots
-      'CATEGORY:SEARCH_ENGINE', // Allow search engines
-      'CATEGORY:PREVIEW', // Allow preview links to show OG images
-      'CATEGORY:MONITOR', // Allow uptime monitoring services
-    ],
-  }),
-);
+/**
+ * Loads Arcjet with bot detection on top of the base rules.
+ * Arcjet is imported on demand: it is an external ESM package, and a static import turns the proxy into an async
+ * module, which the Cloudflare adapter fails to load.
+ * @returns The Arcjet instance protecting every proxied request.
+ */
+const loadBotProtection = async () => {
+  const [{ detectBot }, { default: arcjet }] = await Promise.all([
+    import('@arcjet/next'),
+    import('@/libs/Arcjet'),
+  ]);
+
+  // Improve security with Arcjet
+  return arcjet.withRule(
+    detectBot({
+      mode: 'LIVE',
+      // Block all bots except the following
+      allow: [
+        // See https://docs.arcjet.com/bot-protection/identifying-bots
+        'CATEGORY:SEARCH_ENGINE', // Allow search engines
+        'CATEGORY:PREVIEW', // Allow preview links to show OG images
+        'CATEGORY:MONITOR', // Allow uptime monitoring services
+      ],
+    }),
+  );
+};
 
 export default async function proxy(request: NextRequest, event: NextFetchEvent) {
   // Verify the request with Arcjet
   // Use `process.env` instead of Env to reduce bundle size in middleware
   if (process.env.ARCJET_KEY) {
+    const aj = await loadBotProtection();
     const decision = await aj.protect(request);
 
     if (decision.isDenied()) {

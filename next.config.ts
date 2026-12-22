@@ -1,4 +1,5 @@
 import './src/libs/Env';
+import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
 import { withSentryConfig } from '@sentry/nextjs';
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
@@ -11,6 +12,9 @@ const baseConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   reactCompiler: process.env.NODE_ENV === 'production', // Keep the development environment fast
+  // Keep Arcjet out of the Next.js bundle so the Cloudflare adapter resolves its `workerd` build,
+  // the Node.js build compiles WebAssembly at runtime, which Workers disallow
+  serverExternalPackages: ['@arcjet/next'],
   experimental: {
     // Clean up unused compilation work from memory and disk caches.
     turbopackGc: true,
@@ -19,9 +23,6 @@ const baseConfig: NextConfig = {
   },
   logging: {
     browserToTerminal: process.env.BROWSER_TO_TERMINAL_DISABLED !== 'true',
-  },
-  outputFileTracingIncludes: {
-    '/': ['./migrations/**/*'],
   },
 };
 
@@ -69,3 +70,7 @@ if (!process.env.NEXT_PUBLIC_SENTRY_DISABLED) {
 
 const nextConfig = configWithPlugins;
 export default nextConfig;
+
+// Give `next dev` access to local versions of the Cloudflare bindings, such as the D1 database
+// oxlint-disable-next-line typescript/no-floating-promises
+initOpenNextCloudflareForDev();

@@ -1,8 +1,10 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { DemoBanner } from '@/components/DemoBanner';
 import { LocaleSwitcher } from '@/components/LocaleSwitcher';
-import { Link } from '@/libs/I18nNavigation';
+import { NavLink } from '@/components/NavLink';
+import { VoiceAssistant } from '@/components/VoiceAssistant';
+import { Env } from '@/libs/Env';
 import { BaseTemplate } from '@/templates/BaseTemplate';
+import { resolveVoiceConfig } from '@/voice/VoiceConfig';
 
 export default async function Layout(props: {
   children: React.ReactNode;
@@ -15,64 +17,40 @@ export default async function Layout(props: {
     namespace: 'RootLayout',
   });
 
+  const voiceConfig = resolveVoiceConfig({
+    locale,
+    publicKey: Env.NEXT_PUBLIC_VAPI_PUBLIC_KEY,
+    assistantIds: {
+      en: Env.NEXT_PUBLIC_VAPI_ASSISTANT_ID_EN,
+      fr: Env.NEXT_PUBLIC_VAPI_ASSISTANT_ID_FR,
+    },
+  });
+
   return (
     <>
-      <DemoBanner />
       <BaseTemplate
+        hasFloatingAction={Boolean(voiceConfig)}
         leftNav={
           <>
-            <li>
-              <Link href="/" className="border-none text-gray-700 hover:text-gray-900">
-                {t('home_link')}
-              </Link>
-            </li>
-            <li>
-              <Link href="/about/" className="border-none text-gray-700 hover:text-gray-900">
-                {t('about_link')}
-              </Link>
-            </li>
-            <li>
-              <Link href="/counter/" className="border-none text-gray-700 hover:text-gray-900">
-                {t('counter_link')}
-              </Link>
-            </li>
-            <li>
-              <Link href="/portfolio/" className="border-none text-gray-700 hover:text-gray-900">
-                {t('portfolio_link')}
-              </Link>
-            </li>
-            <li>
-              <a
-                className="border-none text-gray-700 hover:text-gray-900"
-                href="https://github.com/ixartz/Next-js-Boilerplate"
-              >
-                GitHub
-              </a>
-            </li>
+            <NavLink href="/">{t('home_link')}</NavLink>
+            <NavLink href="/about/">{t('about_link')}</NavLink>
           </>
         }
         rightNav={
           <>
-            <li>
-              <Link href="/sign-in/" className="border-none text-gray-700 hover:text-gray-900">
-                {t('sign_in_link')}
-              </Link>
-            </li>
-
-            <li>
-              <Link href="/sign-up/" className="border-none text-gray-700 hover:text-gray-900">
-                {t('sign_up_link')}
-              </Link>
-            </li>
-
-            <li>
+            <NavLink href="/sign-in/">{t('sign_in_link')}</NavLink>
+            <NavLink href="/sign-up/">{t('sign_up_link')}</NavLink>
+            <li className="py-3">
               <LocaleSwitcher />
             </li>
           </>
         }
       >
-        <div className="py-5 text-xl [&_p]:my-6">{props.children}</div>
+        {props.children}
       </BaseTemplate>
+      {voiceConfig && (
+        <VoiceAssistant publicKey={voiceConfig.publicKey} assistantId={voiceConfig.assistantId} />
+      )}
     </>
   );
 }

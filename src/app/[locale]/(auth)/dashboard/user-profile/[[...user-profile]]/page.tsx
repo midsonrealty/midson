@@ -7,10 +7,8 @@ export default async function UserProfilePage(props: { params: Promise<{ locale:
   setRequestLocale(locale);
 
   return (
-    <div className="my-6 lg:-ml-12">
-      <Show when="signed-in">
-        <UserProfile path={getI18nPath('/dashboard/user-profile', locale)} />
-      </Show>
-    </div>
+    <Show when="signed-in">
+      <UserProfile path={getI18nPath('/dashboard/user-profile', locale)} />
+    </Show>
   );
 }

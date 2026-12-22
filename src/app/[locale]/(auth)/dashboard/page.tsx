@@ -5,9 +5,5 @@ export default async function DashboardPage(props: { params: Promise<{ locale: s
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  return (
-    <div className="py-5 [&_p]:my-6">
-      <Hello />
-    </div>
-  );
+  return <Hello />;
 }

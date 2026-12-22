@@ -15,7 +15,7 @@ export default defineConfig<ChromaticConfig>({
   testDir: './tests',
   // Look for files with the .integ.js or .e2e.js extension
   testMatch: '*.@(integ|e2e).?(c|m)[jt]s?(x)',
-  // Timeout per test, test running locally are slower due to database connections with PGLite
+  // Timeout per test
   timeout: 30 * 1000,
   // Fail the build on CI if you accidentally left test.only in the source code.
   forbidOnly: !!process.env.CI,
@@ -30,9 +30,7 @@ export default defineConfig<ChromaticConfig>({
   // Run your local dev server before starting the tests:
   // https://playwright.dev/docs/test-advanced#launching-a-development-web-server-during-the-tests
   webServer: {
-    command: process.env.CI
-      ? "pglite-server -m 100 --run 'run-s db:migrate start'"
-      : "pglite-server -m 100 --run 'run-s db:migrate dev:next'",
+    command: process.env.CI ? 'run-s db:migrate start' : 'run-s db:migrate dev:next',
     url: baseURL,
     timeout: 60 * 1000,
     reuseExistingServer: !process.env.CI,
@@ -41,6 +39,10 @@ export default defineConfig<ChromaticConfig>({
       BROWSER_TO_TERMINAL_DISABLED: 'true',
       NEXT_PUBLIC_SENTRY_DISABLED: 'true',
       NEXT_PUBLIC_APP_URL: baseURL,
+      VAPI_WEBHOOK_SECRET: 'test-webhook-secret-0123',
+      NEXT_PUBLIC_VAPI_PUBLIC_KEY: 'test-public-key',
+      NEXT_PUBLIC_VAPI_ASSISTANT_ID_EN: 'test-assistant-en',
+      NEXT_PUBLIC_VAPI_ASSISTANT_ID_FR: 'test-assistant-fr',
       PORT,
     },
   },

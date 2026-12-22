@@ -2,55 +2,29 @@
   "RootLayout": {
     "home_link": "Home",
     "about_link": "About",
-    "counter_link": "Counter",
-    "portfolio_link": "Portfolio",
     "sign_in_link": "Sign in",
     "sign_up_link": "Sign up"
   },
   "BaseTemplate": {
-    "description": "Starter code for your Nextjs Boilerplate with Tailwind CSS",
-    "footer_text": "© {year} {name}. Made with <author></author>.",
-    "main_navigation_label": "Main navigation"
+    "footer_text": "© {year} {name}. All rights reserved.",
+    "main_navigation_label": "Main navigation",
+    "open_menu_label": "Open menu",
+    "close_menu_label": "Close menu"
   },
-  "Index": {
-    "meta_title": "Next.js Boilerplate Presentation",
-    "meta_description": "Next js Boilerplate is the perfect starter code for your project. Build your React application with the Next.js framework.",
-    "sponsors_title": "Sponsors",
-    "zap_emoji_label": "Zap"
+  "IndexPage": {
+    "meta_title": "Midson Realty | Real estate brokerage advisory",
+    "meta_description": "Midson Realty offers real estate brokerage advisory for buying, selling and investing in property.",
+    "hero_eyebrow": "What we do",
+    "hero_title": "Real estate\nbrokerage advisory.",
+    "hero_description": "Guidance for buying, selling and investing in property.",
+    "hero_cta": "About us"
   },
-  "Counter": {
-    "meta_title": "Counter",
-    "meta_description": "An example of DB operation",
-    "security_powered_by": "Security, bot detection and rate limiting powered by"
-  },
-  "CounterForm": {
-    "presentation": "The counter is stored in the database and incremented by the value you provide.",
-    "label_increment": "Increment by",
-    "button_increment": "Increment",
-    "error_increment_range": "Value must be between 1 and 3"
-  },
-  "CurrentCount": {
-    "count": "Count: {count}"
-  },
-  "About": {
-    "meta_title": "About",
-    "meta_description": "About page description",
-    "about_paragraph": "Welcome to our About page! We are a team of passionate individuals dedicated to creating amazing software.",
-    "translation_powered_by": "Translation powered by"
-  },
-  "Portfolio": {
-    "meta_title": "Portfolio",
-    "meta_description": "Welcome to my portfolio page!",
-    "presentation": "Welcome to my portfolio page! Here you will find a carefully curated collection of my work and accomplishments. Through this portfolio, I'm to showcase my expertise, creativity, and the value I can bring to your projects.",
-    "portfolio_name": "Portfolio {name}",
-    "error_reporting_powered_by": "Error reporting powered by"
-  },
-  "PortfolioSlug": {
-    "meta_title": "Portfolio {slug}",
-    "meta_description": "Portfolio {slug} description",
-    "header": "Portfolio {slug}",
-    "content": "Created a set of promotional materials and branding elements for a corporate event. Crafted a visually unified theme, encompassing a logo, posters, banners, and digital assets. Integrated the client's brand identity while infusing it with a contemporary and innovative approach.",
-    "code_review_powered_by": "Code review powered by"
+  "AboutPage": {
+    "meta_title": "About | Midson Realty",
+    "meta_description": "Learn more about Midson Realty, a real estate brokerage advisory firm.",
+    "page_eyebrow": "Who we are",
+    "page_title": "About\nMidson Realty.",
+    "about_paragraph": "Midson Realty is a real estate brokerage advisory firm. More about our team and services is coming soon."
   },
   "SignIn": {
     "meta_title": "Sign in",
@@ -61,18 +35,58 @@
     "meta_description": "Effortlessly create an account through our intuitive sign-up process."
   },
   "Dashboard": {
-    "hello_message": "Hello {email}!",
-    "alternative_message": "Need advanced features? Multi-tenancy & Teams, Roles & Permissions, Shadcn UI, End-to-End Typesafety with oRPC, Stripe Payment, Light / Dark mode. Try <url></url>.",
-    "max_message": "Or, need a Self-hosted auth stack (Better Auth)? Try <url></url>."
+    "hello_message": "Hello {email}!"
   },
   "DashboardLayout": {
     "meta_title": "Dashboard",
     "meta_description": "Manage your account from the dashboard.",
     "dashboard_link": "Dashboard",
     "user_profile_link": "Manage your account",
+    "leads_link": "Leads",
     "sign_out": "Sign out"
   },
   "LocaleSwitcher": {
     "change_language": "Change language"
+  },
+  "LeadsPage": {
+    "page_title": "Leads",
+    "empty_state": "No leads yet. Calls from the voice assistant appear here.",
+    "unknown_name": "Name not given",
+    "phone_label": "Phone",
+    "email_label": "Email",
+    "interest_label": "Interest",
+    "area_label": "Area",
+    "budget_label": "Budget",
+    "timeline_label": "Timeline",
+    "summary_label": "Summary",
+    "interest_buy": "Buying",
+    "interest_sell": "Selling",
+    "interest_invest": "Investing",
+    "interest_other": "Other",
+    "latest_note": "Showing the latest 100 leads.",
+    "language_label": "Language",
+    "language_en": "English",
+    "language_fr": "French",
+    "ended_reason_label": "Call ended",
+    "call_id_label": "Call ID"
+  },
+  "VoiceAssistant": {
+    "open_button": "Talk to us",
+    "panel_label": "Voice assistant",
+    "consent_note": "You'll be talking to an AI assistant. The call is recorded, and the details you share are saved so Midson Realty can contact you.",
+    "start_button": "Start call",
+    "cancel_button": "Cancel",
+    "end_button": "End call",
+    "close_button": "Close",
+    "connecting_status": "Connecting…",
+    "listening_status": "Listening",
+    "speaking_status": "Assistant is speaking",
+    "ended_message": "Thanks for talking with us. Someone from Midson Realty will be in touch.",
+    "mic_blocked_error": "Microphone access is blocked",
+    "failed_error": "The call could not start"
+  },
+  "Pager": {
+    "slides_label": "Slides",
+    "slide_label": "Slide {number}"
   }
 }

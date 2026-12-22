@@ -2,7 +2,8 @@ import { SignOutButton } from '@clerk/nextjs';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { LocaleSwitcher } from '@/components/LocaleSwitcher';
-import { Link } from '@/libs/I18nNavigation';
+import { NavLink } from '@/components/NavLink';
+import { isCurrentUserStaff } from '@/libs/Staff';
 import { BaseTemplate } from '@/templates/BaseTemplate';
 
 type DashboardLayoutProps = {
@@ -31,42 +32,37 @@ export default async function DashboardLayout(props: DashboardLayoutProps) {
     namespace: 'DashboardLayout',
   });
 
+  const isStaff = await isCurrentUserStaff();
+
   return (
     <BaseTemplate
       leftNav={
         <>
-          <li>
-            <Link href="/dashboard/" className="border-none text-gray-700 hover:text-gray-900">
-              {t('dashboard_link')}
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/dashboard/user-profile/"
-              className="border-none text-gray-700 hover:text-gray-900"
-            >
-              {t('user_profile_link')}
-            </Link>
-          </li>
+          <NavLink href="/dashboard/">{t('dashboard_link')}</NavLink>
+          <NavLink href="/dashboard/user-profile/">{t('user_profile_link')}</NavLink>
+          {isStaff && <NavLink href="/dashboard/leads/">{t('leads_link')}</NavLink>}
         </>
       }
       rightNav={
         <>
           <li>
             <SignOutButton>
-              <button className="border-none text-gray-700 hover:text-gray-900" type="button">
+              <button
+                className="block w-full py-3 text-left text-body text-ink transition-colors duration-300 ease-settle hover:text-ink-muted"
+                type="button"
+              >
                 {t('sign_out')}
               </button>
             </SignOutButton>
           </li>
 
-          <li>
+          <li className="py-3">
             <LocaleSwitcher />
           </li>
         </>
       }
     >
-      {props.children}
+      <div className="px-6 py-12 md:px-12 xl:px-24">{props.children}</div>
     </BaseTemplate>
   );
 }

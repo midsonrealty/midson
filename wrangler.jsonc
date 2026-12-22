@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "midson-realty",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    // Enable the Node.js APIs that Next.js relies on
+    "nodejs_compat",
+    // Allow the app to fetch public URLs
+    "global_fetch_strictly_public",
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      // Must match the "name" of this Worker
+      "service": "midson-realty",
+    },
+  ],
+  "d1_databases": [
+    {
+      // No "database_id" yet: Wrangler creates the database on the first deploy and writes the ID back here
+      "binding": "DB",
+      "database_name": "midson-realty",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "observability": {
+    "enabled": true,
+  },
+}

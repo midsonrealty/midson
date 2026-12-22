@@ -1,57 +1,47 @@
 import { useTranslations } from 'next-intl';
+import { Logo } from '@/components/Logo';
+import { NavMenu } from '@/components/NavMenu';
+import { Link } from '@/libs/I18nNavigation';
 import { AppConfig } from '@/utils/AppConfig';
 
 export const BaseTemplate = (props: {
   leftNav: React.ReactNode;
   rightNav?: React.ReactNode;
+  hasFloatingAction?: boolean;
   children: React.ReactNode;
 }) => {
   const t = useTranslations('BaseTemplate');
 
   return (
-    <div className="w-full px-1 text-gray-700 antialiased">
-      <div className="mx-auto max-w-3xl">
-        <header className="border-b border-gray-300">
-          <div className="pt-16 pb-8">
-            <h1 className="text-3xl font-bold text-gray-900">{AppConfig.name}</h1>
-            <h2 className="text-xl">{t('description')}</h2>
-          </div>
+    <div className="flex min-h-dvh flex-col bg-ground text-body text-ink">
+      <header className="relative z-10 flex items-center justify-between px-6 pt-6 md:px-12 xl:px-24">
+        <Link
+          href="/"
+          aria-label={AppConfig.name}
+          className="rounded-sm focus-visible:outline-offset-4"
+        >
+          <Logo className="h-10 w-auto" />
+        </Link>
 
-          <div className="flex justify-between">
-            <nav aria-label={t('main_navigation_label')}>
-              <ul className="flex flex-wrap gap-x-5 text-xl">{props.leftNav}</ul>
-            </nav>
+        <NavMenu
+          mainLabel={t('main_navigation_label')}
+          openLabel={t('open_menu_label')}
+          closeLabel={t('close_menu_label')}
+          leftNav={props.leftNav}
+          rightNav={props.rightNav}
+        />
+      </header>
 
-            <nav>
-              <ul className="flex flex-wrap gap-x-5 text-xl">{props.rightNav}</ul>
-            </nav>
-          </div>
-        </header>
+      <main className="flex flex-1 flex-col">{props.children}</main>
 
-        <main>{props.children}</main>
-
-        <footer className="border-t border-gray-300 py-8 text-center text-sm">
-          {t.rich('footer_text', {
-            year: new Date().getFullYear(),
-            name: AppConfig.name,
-            author: () => (
-              <a
-                href="https://nextjs-boilerplate.com"
-                className="text-blue-700 hover:border-b-2 hover:border-blue-700"
-              >
-                Next.js Boilerplate
-              </a>
-            ),
-          })}
-
-          {/*
-           * PLEASE READ THIS SECTION
-           * I'm an indie maker with limited resources and funds, I'll really appreciate if you could have a link to my website.
-           * The link doesn't need to appear on every pages, one link on one page is enough.
-           * For example, in the `About` page. Thank you for your support, it'll mean a lot to me.
-           */}
-        </footer>
-      </div>
+      <footer
+        className={`border-t border-line px-6 pt-8 text-body-sm text-ink-muted md:px-12 xl:px-24 ${props.hasFloatingAction ? 'pb-20 sm:pb-8' : 'pb-8'}`}
+      >
+        {t('footer_text', {
+          year: new Date().getFullYear(),
+          name: AppConfig.name,
+        })}
+      </footer>
     </div>
   );
 };

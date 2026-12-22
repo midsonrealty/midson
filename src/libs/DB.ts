@@ -1,16 +1,15 @@
-import { createDbConnection } from '@/utils/DBConnection';
-import { Env } from './Env';
+import { getCloudflareContext } from '@opennextjs/cloudflare';
+import { drizzle } from 'drizzle-orm/d1';
+import { cache } from 'react';
+import * as schema from '@/models/Schema';
 
-declare global {
-  var cachedDrizzle: ReturnType<typeof createDbConnection> | undefined;
-}
+/**
+ * Creates the Drizzle client for the D1 database, once per request.
+ * Call it from dynamic routes only, the D1 binding is not available while prerendering.
+ * @returns The Drizzle client bound to the D1 database.
+ */
+export const getDb = cache(() => {
+  const { env } = getCloudflareContext();
 
-// Stores the db connection in the global scope to prevent multiple instances due to hot reloading with Next.js
-const db = globalThis.cachedDrizzle ?? createDbConnection();
-
-// Only store in global during development to prevent hot reload issues
-if (Env.NODE_ENV !== 'production') {
-  globalThis.cachedDrizzle = db;
-}
-
-export { db };
+  return drizzle(env.DB, { schema });
+});

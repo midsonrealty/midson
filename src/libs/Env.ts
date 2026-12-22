@@ -5,7 +5,10 @@ export const Env = createEnv({
   server: {
     ARCJET_KEY: z.string().startsWith('ajkey_').optional(),
     CLERK_SECRET_KEY: z.string().min(1),
-    DATABASE_URL: z.string().min(1),
+    VAPI_WEBHOOK_SECRET: z.string().min(16).optional(),
+    VAPI_PRIVATE_KEY: z.string().min(1).optional(),
+    VAPI_WEBHOOK_CREDENTIAL_ID: z.string().min(1).optional(),
+    LEADS_STAFF_EMAILS: z.string().optional(),
   },
   client: {
     NEXT_PUBLIC_APP_URL: z.string().optional(),
@@ -17,6 +20,9 @@ export const Env = createEnv({
     NEXT_PUBLIC_BETTER_STACK_INGESTING_HOST: z.string().optional(),
     NEXT_PUBLIC_POSTHOG_KEY: z.string().optional(),
     NEXT_PUBLIC_POSTHOG_HOST: z.string().optional(),
+    NEXT_PUBLIC_VAPI_PUBLIC_KEY: z.string().min(1).optional(),
+    NEXT_PUBLIC_VAPI_ASSISTANT_ID_EN: z.string().min(1).optional(),
+    NEXT_PUBLIC_VAPI_ASSISTANT_ID_FR: z.string().min(1).optional(),
   },
   shared: {
     NODE_ENV: z.enum(['test', 'development', 'production']).optional(),
@@ -25,7 +31,10 @@ export const Env = createEnv({
   runtimeEnv: {
     ARCJET_KEY: process.env.ARCJET_KEY,
     CLERK_SECRET_KEY: process.env.CLERK_SECRET_KEY,
-    DATABASE_URL: process.env.DATABASE_URL,
+    VAPI_WEBHOOK_SECRET: process.env.VAPI_WEBHOOK_SECRET,
+    VAPI_PRIVATE_KEY: process.env.VAPI_PRIVATE_KEY,
+    VAPI_WEBHOOK_CREDENTIAL_ID: process.env.VAPI_WEBHOOK_CREDENTIAL_ID,
+    LEADS_STAFF_EMAILS: process.env.LEADS_STAFF_EMAILS,
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
     NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
     NEXT_PUBLIC_LOGGING_LEVEL: process.env.NEXT_PUBLIC_LOGGING_LEVEL,
@@ -33,6 +42,9 @@ export const Env = createEnv({
     NEXT_PUBLIC_BETTER_STACK_INGESTING_HOST: process.env.NEXT_PUBLIC_BETTER_STACK_INGESTING_HOST,
     NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
     NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+    NEXT_PUBLIC_VAPI_PUBLIC_KEY: process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY,
+    NEXT_PUBLIC_VAPI_ASSISTANT_ID_EN: process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID_EN,
+    NEXT_PUBLIC_VAPI_ASSISTANT_ID_FR: process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID_FR,
     NODE_ENV: process.env.NODE_ENV,
   },
 });
