@@ -131,7 +131,9 @@
     "call_id_label": "ID de l’appel",
     "interest_owner": "Propriétaire",
     "interest_developer": "Partenariat promoteur",
-    "interest_nri": "Indien non-résident"
+    "interest_nri": "Indien non-résident",
+    "name_label": "Nom",
+    "alert_subject": "Nouveau prospect : {name}"
   },
   "VoiceAssistant": {
     "open_button": "Parlez-nous",

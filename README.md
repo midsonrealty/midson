@@ -69,6 +69,17 @@ There is no sign-in yet, so `/dashboard/leads` answers 404 to everyone. Once an 
 npx wrangler d1 execute DB --remote --command "SELECT * FROM lead ORDER BY id DESC LIMIT 20"
 ```
 
+## Email alerts for new leads
+
+Each new lead, from the enquiry form or a voice call, is emailed to staff through Resend. The email is sent from `leads@midsonrealty.com` after the lead is saved, and replying to it writes to the lead. Nothing is sent until both secrets are set on the Worker:
+
+```shell
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put LEADS_NOTIFY_EMAIL
+```
+
+Create the key in Resend with sending access only, limited to `midsonrealty.com`. The domain has no mailbox of its own yet, so use an address elsewhere for `LEADS_NOTIFY_EMAIL`. If an alert does not arrive, check the emails list in Resend and the Worker logs.
+
 ## Voice assistant
 
 Visitors can start a voice call from the marketing pages. A Vapi assistant, in English or French depending on the page language, introduces Midson Realty, answers from the briefing and collects the visitor's details. When the call ends, Vapi posts a report to `/api/vapi/webhook`, and the details are saved as a lead in D1.

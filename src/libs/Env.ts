@@ -7,6 +7,8 @@ export const Env = createEnv({
     VAPI_WEBHOOK_SECRET: z.string().min(16).optional(),
     VAPI_PRIVATE_KEY: z.string().min(1).optional(),
     VAPI_WEBHOOK_CREDENTIAL_ID: z.string().min(1).optional(),
+    RESEND_API_KEY: z.string().min(1).optional(),
+    LEADS_NOTIFY_EMAIL: z.string().min(1).optional(),
   },
   client: {
     NEXT_PUBLIC_APP_URL: z.string().optional(),
@@ -30,6 +32,8 @@ export const Env = createEnv({
     VAPI_WEBHOOK_SECRET: process.env.VAPI_WEBHOOK_SECRET,
     VAPI_PRIVATE_KEY: process.env.VAPI_PRIVATE_KEY,
     VAPI_WEBHOOK_CREDENTIAL_ID: process.env.VAPI_WEBHOOK_CREDENTIAL_ID,
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
+    LEADS_NOTIFY_EMAIL: process.env.LEADS_NOTIFY_EMAIL,
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
     NEXT_PUBLIC_LOGGING_LEVEL: process.env.NEXT_PUBLIC_LOGGING_LEVEL,
     NEXT_PUBLIC_BETTER_STACK_SOURCE_TOKEN: process.env.NEXT_PUBLIC_BETTER_STACK_SOURCE_TOKEN,

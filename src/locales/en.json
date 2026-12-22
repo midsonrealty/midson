@@ -131,7 +131,9 @@
     "call_id_label": "Call ID",
     "interest_owner": "Property owner",
     "interest_developer": "Developer partnership",
-    "interest_nri": "NRI"
+    "interest_nri": "NRI",
+    "name_label": "Name",
+    "alert_subject": "New lead: {name}"
   },
   "VoiceAssistant": {
     "open_button": "Talk to us",
