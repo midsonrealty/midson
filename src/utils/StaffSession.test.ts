@@ -39,9 +39,9 @@ describe('Staff session', () => {
   });
 
   it('treats a short password as not set', () => {
-    expect(usableStaffPassword('elevenchars')).toBeUndefined();
+    expect(usableStaffPassword('ninechars')).toBeUndefined();
     expect(usableStaffPassword()).toBeUndefined();
-    expect(usableStaffPassword('twelve-chars')).toBe('twelve-chars');
+    expect(usableStaffPassword('ten-chars-')).toBe('ten-chars-');
   });
 
   it('compares secrets of different lengths', () => {

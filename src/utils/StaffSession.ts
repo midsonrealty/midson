@@ -1,6 +1,6 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
-const passwordMinLength = 12;
+const passwordMinLength = 10;
 
 /**
  * Accepts the configured staff password only when it is long enough to protect the leads.
