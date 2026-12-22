@@ -35,7 +35,11 @@ const animateHero = (root: HTMLElement) => {
   gsap.from(select('hero-image'), { scale: 1.18, duration: 2.4 });
   splitTitle(title, { delay: 0.2 });
   gsap.from(others, { opacity: 0, y: 24, duration: 1, stagger: 0.14, delay: 0.5 });
-  gsap.from(select('hero-cue'), { y: -10, duration: 0.9, repeat: 5, yoyo: true });
+  gsap.fromTo(
+    select('hero-form'),
+    { opacity: 0, y: 32 },
+    { opacity: 1, y: 0, duration: 1.1, delay: 0.9 },
+  );
   gsap.to(select('hero-drift'), {
     yPercent: 14,
     ease: 'none',

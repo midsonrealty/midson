@@ -8,17 +8,17 @@ export const ServicesSection = () => {
 
   const services = [
     {
-      image: '/assets/images/commercial-campus.webp',
+      image: '/assets/images/service-property.webp',
       title: t('property_title'),
       description: t('property_description'),
     },
     {
-      image: '/assets/images/hero-architecture.webp',
+      image: '/assets/images/service-investment.webp',
       title: t('investment_title'),
       description: t('investment_description'),
     },
     {
-      image: '/assets/images/goa-residence.webp',
+      image: '/assets/images/service-brokerage.webp',
       title: t('brokerage_title'),
       description: t('brokerage_description'),
     },
@@ -31,7 +31,7 @@ export const ServicesSection = () => {
         eyebrow={t('services_eyebrow')}
         title={t('services_title')}
       />
-      <ul data-motion="cards" className="mt-8 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <ul data-motion="cards" className="mt-8 grid gap-3 lg:mt-12 lg:grid-cols-3 lg:gap-6">
         {services.map((service) => (
           <li key={service.image} className="grid">
             <ServiceCard href="#contact" imageAlt="" {...service} />

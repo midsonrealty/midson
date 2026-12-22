@@ -17,10 +17,10 @@ export const GroupSection = () => {
       <div className="relative h-88 overflow-hidden md:h-auto">
         <Image
           data-motion="drift"
-          src="/assets/images/goa-residence.webp"
+          src="/assets/images/commercial-campus.webp"
           alt={t('group_image_alt')}
           fill
-          sizes="(min-width: 768px) 55vw, 100vw"
+          sizes="(min-width: 768px) max(55vw, 1140px), 100vw"
           className="object-cover saturate-82"
         />
         <div className="absolute inset-0 bg-linear-to-b from-transparent from-70% to-ground md:bg-linear-to-r" />

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ApproachScene } from '@/components/home/ApproachScene';
 import { ApproachSection } from '@/components/home/ApproachSection';
-import { ContactSection } from '@/components/home/ContactSection';
+import { ClosingSection } from '@/components/home/ClosingSection';
 import { FaqSection } from '@/components/home/FaqSection';
 import { GroupSection } from '@/components/home/GroupSection';
 import { HeroSection } from '@/components/home/HeroSection';
@@ -41,7 +41,7 @@ export default async function IndexPage(props: IndexPageProps) {
       <ServicesSection />
       <MarketsSection />
       <GroupSection />
-      <ContactSection />
+      <ClosingSection />
       <FaqSection />
     </HomeMotion>
   );

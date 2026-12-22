@@ -7,6 +7,9 @@ import { AppConfig } from '@/utils/AppConfig';
 export const BaseTemplate = (props: {
   leftNav: React.ReactNode;
   rightNav?: React.ReactNode;
+  /** Links and the action shown next to the logo on large screens, the menu holds every link. */
+  inlineNav?: React.ReactNode;
+  action?: React.ReactNode;
   footerIntro?: React.ReactNode;
   hasFloatingAction?: boolean;
   children: React.ReactNode;
@@ -24,13 +27,22 @@ export const BaseTemplate = (props: {
           <Logo className="h-10 w-auto" />
         </Link>
 
-        <NavMenu
-          mainLabel={t('main_navigation_label')}
-          openLabel={t('open_menu_label')}
-          closeLabel={t('close_menu_label')}
-          leftNav={props.leftNav}
-          rightNav={props.rightNav}
-        />
+        {props.inlineNav && (
+          <nav aria-label={t('section_navigation_label')} className="hidden lg:block">
+            <ul className="flex items-center gap-10">{props.inlineNav}</ul>
+          </nav>
+        )}
+
+        <div className="flex items-center gap-4">
+          <div className="hidden lg:block">{props.action}</div>
+          <NavMenu
+            mainLabel={t('main_navigation_label')}
+            openLabel={t('open_menu_label')}
+            closeLabel={t('close_menu_label')}
+            leftNav={props.leftNav}
+            rightNav={props.rightNav}
+          />
+        </div>
       </header>
 
       <main className="flex flex-1 flex-col">{props.children}</main>
