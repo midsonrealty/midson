@@ -9,6 +9,14 @@
     // Allow the app to fetch public URLs
     "global_fetch_strictly_public",
   ],
+  "routes": [
+    {
+      "pattern": "midsonrealty.com",
+      "custom_domain": true,
+    },
+  ],
+  // Keep the workers.dev address, it is turned off by default once a domain is set
+  "workers_dev": true,
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
