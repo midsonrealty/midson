@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { FooterIntro } from '@/components/FooterIntro';
 import { LocaleSwitcher } from '@/components/LocaleSwitcher';
 import { NavLink } from '@/components/NavLink';
 import { VoiceAssistant } from '@/components/VoiceAssistant';
@@ -30,9 +31,15 @@ export default async function Layout(props: {
     <>
       <BaseTemplate
         hasFloatingAction={Boolean(voiceConfig)}
+        footerIntro={<FooterIntro />}
         leftNav={
           <>
             <NavLink href="/">{t('home_link')}</NavLink>
+            <NavLink href="/#approach">{t('approach_link')}</NavLink>
+            <NavLink href="/#services">{t('services_link')}</NavLink>
+            <NavLink href="/#markets">{t('markets_link')}</NavLink>
+            <NavLink href="/#group">{t('group_link')}</NavLink>
+            <NavLink href="/#contact">{t('contact_link')}</NavLink>
             <NavLink href="/about/">{t('about_link')}</NavLink>
           </>
         }

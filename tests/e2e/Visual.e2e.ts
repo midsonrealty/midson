@@ -6,7 +6,7 @@ test.describe('Visual testing', () => {
       await page.goto('/');
 
       await expect(
-        page.getByRole('heading', { name: 'Real estate brokerage advisory' }),
+        page.getByRole('heading', { name: 'Real estate with a financial perspective' }),
       ).toBeVisible();
 
       await takeSnapshot(page, testInfo);
@@ -24,7 +24,7 @@ test.describe('Visual testing', () => {
       await page.goto('/fr');
 
       await expect(
-        page.getByRole('heading', { name: 'Conseil en courtage immobilier' }),
+        page.getByRole('heading', { name: "L'immobilier avec un regard financier" }),
       ).toBeVisible();
 
       await takeSnapshot(page, testInfo);

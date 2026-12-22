@@ -1,0 +1,27 @@
+'use server';
+
+import { leadSchema } from '@/models/Schema';
+import { parseEnquiry } from '@/utils/Enquiry';
+import { getDb } from './DB';
+
+/**
+ * Saves an enquiry from the website as a lead.
+ * A filled honeypot is reported as saved, so bots learn nothing.
+ * @param formData - The submitted enquiry form.
+ * @returns Whether the enquiry was saved or a field is invalid.
+ */
+export const saveEnquiry = async (formData: FormData) => {
+  if (formData.get('website')) {
+    return 'saved';
+  }
+
+  const lead = parseEnquiry(formData);
+
+  if (!lead) {
+    return 'invalid';
+  }
+
+  await getDb().insert(leadSchema).values(lead);
+
+  return 'saved';
+};

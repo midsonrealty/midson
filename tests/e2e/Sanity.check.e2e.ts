@@ -13,7 +13,7 @@ test.describe('Sanity', () => {
       await page.goto('/');
 
       await expect(
-        page.getByRole('heading', { name: 'Real estate brokerage advisory' }),
+        page.getByRole('heading', { name: 'Real estate with a financial perspective' }),
       ).toBeVisible();
     });
 

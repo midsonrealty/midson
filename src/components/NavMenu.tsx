@@ -44,6 +44,12 @@ export const NavMenu = (props: {
       <div
         id="site-menu"
         className={`${isOpen ? 'block' : 'hidden'} absolute inset-x-6 top-full mt-2 divide-y divide-line rounded-lg bg-surface-raised px-6 py-3 shadow-lift md:right-12 md:left-auto md:w-80 xl:right-24`}
+        // Links to a section keep the same pathname, so following one closes the menu here.
+        onClickCapture={(event) => {
+          if (event.target instanceof Element && event.target.closest('a')) {
+            setOpenPathname(undefined);
+          }
+        }}
       >
         <nav aria-label={props.mainLabel}>
           <ul className="py-1">{props.leftNav}</ul>

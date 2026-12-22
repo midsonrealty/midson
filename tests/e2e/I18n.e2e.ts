@@ -8,14 +8,14 @@ test.describe('I18n', () => {
       await page.goto('/');
 
       await expect(
-        page.getByRole('heading', { name: 'Real estate brokerage advisory' }),
+        page.getByRole('heading', { name: 'Real estate with a financial perspective' }),
       ).toBeVisible();
 
       await page.getByRole('button', { name: 'Open menu' }).click();
       await page.getByLabel('Change language').selectOption('fr');
 
       await expect(
-        page.getByRole('heading', { name: 'Conseil en courtage immobilier' }),
+        page.getByRole('heading', { name: "L'immobilier avec un regard financier" }),
       ).toBeVisible();
     });
 

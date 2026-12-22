@@ -7,6 +7,7 @@ import { AppConfig } from '@/utils/AppConfig';
 export const BaseTemplate = (props: {
   leftNav: React.ReactNode;
   rightNav?: React.ReactNode;
+  footerIntro?: React.ReactNode;
   hasFloatingAction?: boolean;
   children: React.ReactNode;
 }) => {
@@ -37,10 +38,13 @@ export const BaseTemplate = (props: {
       <footer
         className={`border-t border-line px-6 pt-8 text-body-sm text-ink-muted md:px-12 xl:px-24 ${props.hasFloatingAction ? 'pb-20 sm:pb-8' : 'pb-8'}`}
       >
-        {t('footer_text', {
-          year: new Date().getFullYear(),
-          name: AppConfig.name,
-        })}
+        {props.footerIntro}
+        <p>
+          {t('footer_text', {
+            year: new Date().getFullYear(),
+            name: AppConfig.name,
+          })}
+        </p>
       </footer>
     </div>
   );

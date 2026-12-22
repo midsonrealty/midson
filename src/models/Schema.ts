@@ -11,7 +11,8 @@ import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 export const leadSchema = sqliteTable('lead', {
   id: integer('id').primaryKey({ autoIncrement: true }),
-  callId: text('call_id').notNull().unique(),
+  // Empty for enquiries sent from the website form.
+  callId: text('call_id').unique(),
   locale: text('locale'),
   name: text('name'),
   phone: text('phone'),

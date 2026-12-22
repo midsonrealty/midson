@@ -47,6 +47,9 @@ export default async function LeadsPage(props: { params: Promise<{ locale: strin
     buy: t('interest_buy'),
     sell: t('interest_sell'),
     invest: t('interest_invest'),
+    owner: t('interest_owner'),
+    developer: t('interest_developer'),
+    nri: t('interest_nri'),
     other: t('interest_other'),
   };
   const languageLabels: Record<string, string> = {
@@ -92,7 +95,7 @@ export default async function LeadsPage(props: { params: Promise<{ locale: strin
               { label: t('ended_reason_label'), value: lead.endedReason },
               {
                 label: t('call_id_label'),
-                value: <span className="font-mono break-all">{lead.callId}</span>,
+                value: lead.callId && <span className="font-mono break-all">{lead.callId}</span>,
               },
             ];
 

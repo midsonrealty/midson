@@ -29,6 +29,10 @@ test.describe('Voice assistant', () => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/fr');
 
+    await page.evaluate(() => {
+      window.scrollTo(0, document.documentElement.scrollHeight);
+    });
+
     const button = await page.getByRole('button', { name: 'Parlez-nous' }).boundingBox();
     const footerTextBottom = await page.getByRole('contentinfo').evaluate((footer) => {
       const range = document.createRange();
