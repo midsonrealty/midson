@@ -67,7 +67,7 @@ Photos live in `public/assets/images` as WebP. After adding or changing one, run
 
 ## Reading leads
 
-Staff read the enquiries and voice calls at `/dashboard`, behind one shared password of at least 12 characters. Nobody can sign in until it is set on the Worker:
+Staff read the enquiries and voice calls at `/dashboard`, behind one shared password of at least 12 characters. Nobody can sign in until it is set on the Worker, and a shorter one counts as not set:
 
 ```shell
 npx wrangler secret put STAFF_PASSWORD

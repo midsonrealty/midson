@@ -9,7 +9,7 @@ export const Env = createEnv({
     VAPI_WEBHOOK_CREDENTIAL_ID: z.string().min(1).optional(),
     RESEND_API_KEY: z.string().min(1).optional(),
     LEADS_NOTIFY_EMAIL: z.string().min(1).optional(),
-    STAFF_PASSWORD: z.string().min(12).optional(),
+    STAFF_PASSWORD: z.string().optional(),
   },
   client: {
     NEXT_PUBLIC_APP_URL: z.string().optional(),

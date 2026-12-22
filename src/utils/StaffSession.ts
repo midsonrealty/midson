@@ -1,5 +1,16 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
+const passwordMinLength = 12;
+
+/**
+ * Accepts the configured staff password only when it is long enough to protect the leads.
+ * A short one counts as not set, which closes sign-in and leaves the rest of the site working.
+ * @param password - The configured password.
+ * @returns The password, or undefined when it is missing or too short.
+ */
+export const usableStaffPassword = (password?: string) =>
+  password && password.length >= passwordMinLength ? password : undefined;
+
 const digest = (value: string) => createHash('sha256').update(value).digest();
 
 const sign = (expiresAt: string, password: string) =>

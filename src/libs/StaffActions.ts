@@ -12,7 +12,7 @@ import { getDb } from './DB';
 import { Env } from './Env';
 import { redirect } from './I18nNavigation';
 import { recordSignInAttempt } from './SignInAttempts';
-import { requireStaff, staffCookie } from './Staff';
+import { requireStaff, staffCookie, staffPassword } from './Staff';
 
 const hour = 3_600_000;
 const shortSession = 12 * hour;
@@ -30,7 +30,7 @@ const statusSchema = z.object({
  * @returns Why the visitor was not signed in.
  */
 export const signIn = async (_: unknown, formData: FormData) => {
-  if (!Env.STAFF_PASSWORD) {
+  if (!staffPassword) {
     return 'unavailable';
   }
 
@@ -42,7 +42,7 @@ export const signIn = async (_: unknown, formData: FormData) => {
 
   const password = formData.get('password');
 
-  if (typeof password !== 'string' || !isSameSecret(password, Env.STAFF_PASSWORD)) {
+  if (typeof password !== 'string' || !isSameSecret(password, staffPassword)) {
     return 'wrong';
   }
 
@@ -52,7 +52,7 @@ export const signIn = async (_: unknown, formData: FormData) => {
   const expiresAt = new Date(Date.now() + (isRemembered ? longSession : shortSession));
   const store = await cookies();
 
-  store.set(staffCookie, createStaffSession(expiresAt, Env.STAFF_PASSWORD), {
+  store.set(staffCookie, createStaffSession(expiresAt, staffPassword), {
     httpOnly: true,
     sameSite: 'lax',
     secure: Env.NODE_ENV === 'production',

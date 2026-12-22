@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { createStaffSession, isSameSecret, isStaffSessionValid } from './StaffSession';
+import {
+  createStaffSession,
+  isSameSecret,
+  isStaffSessionValid,
+  usableStaffPassword,
+} from './StaffSession';
 
 const password = 'test-staff-password';
 const inAnHour = () => new Date(Date.now() + 3_600_000);
@@ -31,6 +36,12 @@ describe('Staff session', () => {
     expect(isStaffSessionValid(createStaffSession(inAnHour(), 'any-password'))).toBeFalsy();
     expect(isStaffSessionValid(undefined, password)).toBeFalsy();
     expect(isStaffSessionValid('nonsense', password)).toBeFalsy();
+  });
+
+  it('treats a short password as not set', () => {
+    expect(usableStaffPassword('elevenchars')).toBeUndefined();
+    expect(usableStaffPassword()).toBeUndefined();
+    expect(usableStaffPassword('twelve-chars')).toBe('twelve-chars');
   });
 
   it('compares secrets of different lengths', () => {
